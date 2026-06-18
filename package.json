@@ -1,0 +1,24 @@
+{
+  "name": "astrotest",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.1.0",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "preinstall": "node -e \"const ua = process.env.npm_config_user_agent || ''; const execPath = process.env.npm_execpath || ''; const isPnpm = ua.startsWith('pnpm/') || execPath.includes('pnpm'); if (!process.env.ALLOW_NPM_INSTALL && !isPnpm) { console.error('Use pnpm instead of npm. If you intentionally need a one-off npm install, run ALLOW_NPM_INSTALL=1 npm install.'); process.exit(1); }\"",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "5.18.2"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

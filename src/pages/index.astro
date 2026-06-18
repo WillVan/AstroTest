@@ -1,0 +1,199 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const launchSteps = [
+  'Reopen the workspace in the dev container.',
+  'Let the post-create step install dependencies with npm.',
+  'Run npm run dev and open the forwarded Astro port.',
+];
+
+const highlights = [
+  'Astro-powered static site',
+  'Node 22 supplied by the container',
+  'Ready for local content, components, and pages',
+];
+---
+
+<Layout title="Astro Static Site">
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Container-first Astro starter</p>
+      <h1>Build the site inside the environment that ships with it.</h1>
+      <p class="lede">
+        This workspace is set up so the host machine does not need Node at all. The dev
+        container provides the runtime, installs packages, and serves the Astro app.
+      </p>
+
+      <div class="actions">
+        <a class="button primary" href="https://docs.astro.build" target="_blank" rel="noreferrer">
+          Astro docs
+        </a>
+        <a class="button secondary" href="#next-steps">Open next steps</a>
+      </div>
+    </section>
+
+    <section class="panel highlights">
+      {highlights.map((item) => (
+        <article>
+          <span class="index">0{highlights.indexOf(item) + 1}</span>
+          <p>{item}</p>
+        </article>
+      ))}
+    </section>
+
+    <section class="panel steps" id="next-steps">
+      <div>
+        <p class="eyebrow">Next steps</p>
+        <h2>Start here after opening the container.</h2>
+      </div>
+      <ol>
+        {launchSteps.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .shell {
+    width: min(1100px, calc(100% - 2rem));
+    margin: 0 auto;
+    padding: 3rem 0 4rem;
+  }
+
+  .hero {
+    padding: 3rem;
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.8rem;
+    color: var(--accent-strong);
+  }
+
+  h1 {
+    margin: 0;
+    max-width: 12ch;
+    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    line-height: 0.95;
+  }
+
+  .lede {
+    max-width: 42rem;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--muted);
+    margin: 1.5rem 0 0;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    text-decoration: none;
+    transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+  }
+
+  .button:hover {
+    transform: translateY(-1px);
+  }
+
+  .primary {
+    background: var(--text);
+    color: #fffaf2;
+  }
+
+  .secondary {
+    border-color: rgba(30, 26, 22, 0.14);
+    background: rgba(255, 255, 255, 0.5);
+  }
+
+  .panel {
+    border: 1px solid var(--outline);
+    border-radius: 28px;
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(16px);
+  }
+
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  .highlights article {
+    min-height: 180px;
+    padding: 1.25rem;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .index {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+  }
+
+  .highlights p,
+  .steps li {
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .steps {
+    margin-top: 1.25rem;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+  }
+
+  ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (max-width: 800px) {
+    .shell {
+      width: min(100% - 1rem, 1100px);
+      padding-top: 1rem;
+    }
+
+    .hero,
+    .steps {
+      padding: 1.5rem;
+    }
+
+    .highlights,
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

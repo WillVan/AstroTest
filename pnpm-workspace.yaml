@@ -1,0 +1,30 @@
+packages:
+  - .
+
+# Supply-chain hardening
+blockExoticSubdeps: true
+minimumReleaseAge: 1440
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+trustPolicy: no-downgrade
+
+# Build script controls
+strictDepBuilds: true
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+# Lockfile/install behavior
+preferFrozenLockfile: true
+
+# Node/runtime policy
+engineStrict: true
+nodeVersion: 22.16.0
+pmOnFail: error
+
+# Integrity checks
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+
+# Keep future dependency additions pinned by default
+savePrefix: ""
