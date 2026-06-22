@@ -1,69 +1,186 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 
-const launchSteps = [
-  'Reopen the workspace in the dev container.',
-  'Let the post-create step install dependencies with npm.',
-  'Run npm run dev and open the forwarded Astro port.',
+const profile = {
+  name: "Alex Mercer",
+  role: "Designing sharp interfaces and shipping calm, fast web experiences.",
+  location: "Based in Europe, building for teams everywhere.",
+  blurb:
+    "This is a focused one-page Astro site for a developer, designer, or founder who wants a confident web presence without dragging in a heavy frontend stack.",
+};
+
+const stats = [
+  { value: "08+", label: "years building digital products" },
+  { value: "24h", label: "to launch focused landing pages" },
+  { value: "100%", label: "static output ready for GitHub Pages" },
 ];
 
-const highlights = [
-  'Astro-powered static site',
-  'Node 22 supplied by the container',
-  'Ready for local content, components, and pages',
+const pillars = [
+  {
+    title: "Product clarity",
+    text: "Translate a loose idea into a message, flow, and interface that feels intentional from the first screen.",
+  },
+  {
+    title: "Fast delivery",
+    text: "Use the platform well: static rendering, minimal client JavaScript, and a build that stays easy to maintain.",
+  },
+  {
+    title: "Visual restraint",
+    text: "Keep the work bold without becoming noisy: strong typography, controlled contrast, and motion with a reason to exist.",
+  },
+];
+
+const work = [
+  {
+    name: "Signal",
+    type: "Landing system",
+    summary:
+      "A modular marketing site for a small SaaS launch, designed to explain the product in under ninety seconds.",
+  },
+  {
+    name: "Northline",
+    type: "Portfolio refresh",
+    summary:
+      "A stripped-back personal brand site built to feel editorial on desktop and precise on mobile.",
+  },
+  {
+    name: "Frame/01",
+    type: "Design prototype",
+    summary:
+      "A visual direction study exploring glass, grids, and dense typography for a modern technical brand.",
+  },
+];
+
+const links = [
+  { label: "GitHub", href: "https://github.com/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { label: "Email", href: "mailto:hello@example.com" },
 ];
 ---
 
-<Layout title="Astro Static Site">
+<Layout
+  title="Alex Mercer | Personal Landing Page"
+  description="A bold, modern personal landing page built with Astro and prepared for GitHub Pages deployment."
+>
   <main class="shell">
-    <section class="hero">
-      <p class="eyebrow">Container-first Astro starter</p>
-      <h1>Build the site inside the environment that ships with it.</h1>
-      <p class="lede">
-        This workspace is set up so the host machine does not need Node at all. The dev
-        container provides the runtime, installs packages, and serves the Astro app.
-      </p>
+    <section class="hero panel">
+      <div class="hero-copy">
+        <p class="eyebrow">Personal landing page</p>
+        <h1>{profile.name}</h1>
+        <p class="role">{profile.role}</p>
+        <p class="lede">{profile.blurb}</p>
 
-      <div class="actions">
-        <a class="button primary" href="https://docs.astro.build" target="_blank" rel="noreferrer">
-          Astro docs
-        </a>
-        <a class="button secondary" href="#next-steps">Open next steps</a>
+        <div class="actions">
+          <a class="button primary" href="#work">View selected work</a>
+          <a class="button secondary" href="#contact">Start a conversation</a>
+        </div>
+
+        <p class="location">{profile.location}</p>
+      </div>
+
+      <div class="hero-aside">
+        <div class="terminal-card">
+          <p class="terminal-label">Current focus</p>
+          <ul>
+            <li>Small product sites</li>
+            <li>Founder portfolios</li>
+            <li>Fast static delivery</li>
+          </ul>
+        </div>
+        <div class="signal-grid" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
       </div>
     </section>
 
-    <section class="panel highlights">
-      {highlights.map((item) => (
-        <article>
-          <span class="index">0{highlights.indexOf(item) + 1}</span>
-          <p>{item}</p>
-        </article>
-      ))}
+    <section class="stats">
+      {
+        stats.map((item) => (
+          <article>
+            <strong>{item.value}</strong>
+            <p>{item.label}</p>
+          </article>
+        ))
+      }
     </section>
 
-    <section class="panel steps" id="next-steps">
+    <section class="panel section-block" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">Approach</p>
+        <h2>Simple stack, stronger signal.</h2>
+      </div>
+      <div class="pillars">
+        {
+          pillars.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section-split" id="work">
+      <div class="section-heading compact">
+        <p class="eyebrow">Selected work</p>
+        <h2>Three examples that show the tone of the site.</h2>
+      </div>
+      <div class="work-grid">
+        {
+          work.map((item) => (
+            <article class="panel work-card">
+              <p class="work-type">{item.type}</p>
+              <h3>{item.name}</h3>
+              <p>{item.summary}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="panel contact" id="contact">
       <div>
-        <p class="eyebrow">Next steps</p>
-        <h2>Start here after opening the container.</h2>
+        <p class="eyebrow">Contact</p>
+        <h2>Keep the page small. Make the next step obvious.</h2>
       </div>
-      <ol>
-        {launchSteps.map((step) => (
-          <li>{step}</li>
-        ))}
-      </ol>
+      <div class="contact-copy">
+        <p>
+          This template is intentionally compact: enough presence to feel real,
+          enough restraint to stay credible, and light enough to host directly
+          on GitHub Pages.
+        </p>
+        <nav class="link-list" aria-label="Contact links">
+          {
+            links.map((item) => (
+              <a href={item.href} target="_blank" rel="noreferrer">
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
     </section>
   </main>
 </Layout>
 
 <style>
   .shell {
-    width: min(1100px, calc(100% - 2rem));
+    width: min(var(--max-width), calc(100% - 2rem));
     margin: 0 auto;
-    padding: 3rem 0 4rem;
+    padding: 2rem 0 4rem;
   }
 
   .hero {
-    padding: 3rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    gap: 2rem;
+    padding: 2rem;
+    min-height: 70vh;
+    align-items: stretch;
   }
 
   .eyebrow {
@@ -76,17 +193,49 @@ const highlights = [
 
   h1 {
     margin: 0;
-    max-width: 12ch;
-    font-size: clamp(3.5rem, 10vw, 6.5rem);
+    max-width: 9ch;
+    font-size: clamp(4rem, 12vw, 7.5rem);
+    line-height: 0.9;
+  }
+
+  h2 {
+    margin: 0;
+    max-width: 14ch;
+    font-size: clamp(2rem, 4.4vw, 3.5rem);
     line-height: 0.95;
+  }
+
+  h3 {
+    margin: 0 0 0.8rem;
+    font-size: 1.4rem;
+  }
+
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .role {
+    max-width: 20ch;
+    margin-top: 1.5rem;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    line-height: 1.2;
+    color: #dfe9ff;
+  }
+
+  .lede,
+  .contact-copy p,
+  .pillars p,
+  .work-card p {
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: var(--muted);
   }
 
   .lede {
     max-width: 42rem;
-    font-size: 1.15rem;
-    line-height: 1.7;
-    color: var(--muted);
-    margin: 1.5rem 0 0;
+    margin-top: 1.5rem;
   }
 
   .actions {
@@ -101,83 +250,214 @@ const highlights = [
     align-items: center;
     justify-content: center;
     min-height: 3.25rem;
-    padding: 0 1.25rem;
+    padding: 0 1.3rem;
     border-radius: 999px;
-    border: 1px solid transparent;
+    border: 1px solid var(--outline);
     text-decoration: none;
-    transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      background 180ms ease,
+      color 180ms ease;
   }
 
   .button:hover {
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 
   .primary {
-    background: var(--text);
-    color: #fffaf2;
+    background: linear-gradient(
+      135deg,
+      var(--accent),
+      #82a8ff 65%,
+      #c8d4ff 100%
+    );
+    color: #07101f;
+    border-color: transparent;
+    box-shadow: 0 12px 40px rgba(101, 228, 255, 0.22);
   }
 
   .secondary {
-    border-color: rgba(30, 26, 22, 0.14);
-    background: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .panel {
     border: 1px solid var(--outline);
     border-radius: 28px;
-    background: var(--panel);
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.05),
+      rgba(255, 255, 255, 0.02)
+    );
     box-shadow: var(--shadow);
-    backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
   }
 
-  .highlights {
+  .location,
+  .terminal-label,
+  .work-type {
+    font-size: 0.88rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #bcc9e6;
+  }
+
+  .hero-aside {
+    display: grid;
+    gap: 1rem;
+    align-content: end;
+  }
+
+  .terminal-card {
+    padding: 1.25rem;
+    border-radius: 22px;
+    background: var(--panel-strong);
+    border: 1px solid rgba(144, 169, 224, 0.16);
+  }
+
+  .terminal-card ul {
+    margin: 1rem 0 0;
+    padding-left: 1.1rem;
+    color: var(--text);
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .signal-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    min-height: 220px;
+  }
+
+  .signal-grid span,
+  .stats article,
+  .pillars article,
+  .work-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .signal-grid span {
+    min-height: 110px;
+    border-radius: 22px;
+    border: 1px solid rgba(144, 169, 224, 0.12);
+    background:
+      linear-gradient(135deg, rgba(101, 228, 255, 0.18), transparent 60%),
+      rgba(255, 255, 255, 0.03);
+  }
+
+  .stats {
+    margin: 1rem 0 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
-    padding: 1rem;
   }
 
-  .highlights article {
-    min-height: 180px;
-    padding: 1.25rem;
+  .stats article,
+  .pillars article,
+  .work-card,
+  .contact {
+    padding: 1.4rem;
+  }
+
+  .stats article {
     border-radius: 22px;
-    background: rgba(255, 255, 255, 0.6);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    border: 1px solid var(--outline);
+    background: rgba(255, 255, 255, 0.04);
   }
 
-  .index {
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 2rem;
-    color: var(--accent);
+  .stats strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    color: var(--text);
   }
 
-  .highlights p,
-  .steps li {
-    margin: 0;
-    line-height: 1.6;
+  .stats p {
+    color: var(--muted);
+    line-height: 1.5;
   }
 
-  .steps {
-    margin-top: 1.25rem;
-    padding: 1.5rem;
+  .section-block,
+  .section-split,
+  .contact {
+    margin-top: 1rem;
+  }
+
+  .section-block {
+    padding: 1.6rem;
+  }
+
+  .section-heading {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 0.8rem;
+  }
+
+  .section-heading.compact {
+    margin-bottom: 1rem;
+  }
+
+  .pillars,
+  .work-grid,
+  .contact {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
+  }
+
+  .pillars {
+    margin-top: 2rem;
+  }
+
+  .pillars article,
+  .work-card {
+    border-radius: 24px;
+    border: 1px solid rgba(144, 169, 224, 0.16);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .section-split {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .work-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .work-card h3 {
+    margin-bottom: 1rem;
+  }
+
+  .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
   }
 
-  h2 {
-    margin: 0;
-    font-size: clamp(1.8rem, 3vw, 2.8rem);
+  .contact-copy {
+    display: grid;
+    gap: 1.5rem;
   }
 
-  ol {
-    margin: 0;
-    padding-left: 1.25rem;
-    display: grid;
-    gap: 1rem;
+  .link-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+
+  .link-list a {
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(144, 169, 224, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    text-decoration: none;
+  }
+
+  .link-list a:hover,
+  .secondary:hover {
+    border-color: rgba(101, 228, 255, 0.4);
+    background: rgba(101, 228, 255, 0.08);
   }
 
   @media (max-width: 800px) {
@@ -187,13 +467,29 @@ const highlights = [
     }
 
     .hero,
-    .steps {
+    .section-block,
+    .contact {
       padding: 1.5rem;
     }
 
-    .highlights,
-    .steps {
+    .hero,
+    .stats,
+    .pillars,
+    .work-grid,
+    .contact {
       grid-template-columns: 1fr;
+    }
+
+    .hero {
+      min-height: auto;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 18vw, 4.8rem);
+    }
+
+    .signal-grid {
+      min-height: 0;
     }
   }
 </style>

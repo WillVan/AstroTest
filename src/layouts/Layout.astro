@@ -6,7 +6,7 @@ interface Props {
 
 const {
   title,
-  description = 'A static Astro site running entirely inside a dev container.',
+  description = "A modern static Astro site built for GitHub Pages.",
 } = Astro.props;
 ---
 
@@ -16,10 +16,11 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b1020" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <title>{title}</title>
@@ -31,14 +32,19 @@ const {
 
 <style is:global>
   :root {
-    --bg: #f5efe4;
-    --panel: rgba(255, 252, 246, 0.78);
-    --text: #1e1a16;
-    --muted: #5c5147;
-    --accent: #d46a2e;
-    --accent-strong: #a74218;
-    --outline: rgba(30, 26, 22, 0.08);
-    --shadow: 0 24px 80px rgba(70, 39, 22, 0.16);
+    color-scheme: dark;
+    --bg: #060816;
+    --bg-soft: #0b1020;
+    --panel: rgba(10, 16, 34, 0.72);
+    --panel-strong: rgba(13, 20, 42, 0.92);
+    --text: #f4f7ff;
+    --muted: #9ba7c2;
+    --accent: #65e4ff;
+    --accent-strong: #90ffcb;
+    --accent-warm: #ff8a5b;
+    --outline: rgba(143, 169, 224, 0.18);
+    --shadow: 0 24px 100px rgba(0, 0, 0, 0.38);
+    --max-width: 1120px;
   }
 
   * {
@@ -51,25 +57,58 @@ const {
     min-height: 100%;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: "IBM Plex Sans", sans-serif;
     color: var(--text);
     background:
-      radial-gradient(circle at top left, rgba(212, 106, 46, 0.24), transparent 28%),
-      radial-gradient(circle at 85% 15%, rgba(89, 155, 132, 0.2), transparent 22%),
-      linear-gradient(180deg, #fbf6ec 0%, var(--bg) 100%);
+      radial-gradient(
+        circle at 20% 0%,
+        rgba(101, 228, 255, 0.22),
+        transparent 26%
+      ),
+      radial-gradient(
+        circle at 80% 12%,
+        rgba(144, 255, 203, 0.14),
+        transparent 18%
+      ),
+      radial-gradient(
+        circle at 50% 100%,
+        rgba(255, 138, 91, 0.16),
+        transparent 24%
+      ),
+      linear-gradient(180deg, #0a0d18 0%, var(--bg) 52%, #04050b 100%);
+    background-attachment: fixed;
   }
 
   h1,
   h2,
   h3,
   strong {
-    font-family: 'Space Grotesk', sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     letter-spacing: -0.04em;
+  }
+
+  p {
+    margin: 0;
   }
 
   a {
     color: inherit;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
   }
-}
+
+  ::selection {
+    background: rgba(101, 228, 255, 0.3);
+    color: #ffffff;
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+  }
 </style>
